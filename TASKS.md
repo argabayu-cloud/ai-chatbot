@@ -15,14 +15,14 @@
 - [x] Jalankan `node scripts/sync.js` dan verifikasi data vektor masuk ke tabel `documents` di Supabase.
 
 ## Fase 3: RAG Engine & Pencatatan Evaluasi
-- [ ] Buat `backend/src/services/ragService.js` yang mengimplementasikan:
+- [x] Buat `backend/src/services/ragService.js` yang mengimplementasikan:
   - Embedding pertanyaan pengunjung.
   - Pemanggilan RPC `match_documents` (`threshold: 0.55`, `count: 4`).
   - Generasi jawaban menggunakan Gemini dengan `SYSTEM_INSTRUCTION` anti-slop.
   - Deteksi kondisi *fallback* (`suggestWhatsapp: true` jika hasil retrieval kosong atau keyword kemitraan/sponsor terdeteksi).
   - Penyimpanan metrik ke tabel `chat_logs` (`question`, `answer`, `top_similarity`, `matched_chunks`, `response_time_ms`, `is_fallback`).
-- [ ] Hubungkan `ragService.js` ke endpoint `POST /api/chat` pada `backend/src/routes/chatRoutes.js`.
-- [ ] Uji endpoint `/api/chat` dengan 3 skenario: pertanyaan sesuai web, pertanyaan di luar topik (cek *fallback* WA), dan pertanyaan kemitraan.
+- [x] Hubungkan `ragService.js` ke endpoint `POST /api/chat` pada `backend/src/routes/chatRoutes.js`.
+- [x] Uji endpoint `/api/chat` dengan 3 skenario: pertanyaan sesuai web, pertanyaan di luar topik (cek *fallback* WA), dan pertanyaan kemitraan.
 
 ## Fase 4: Floating Widget UI (Anti-Slop)
 - [ ] Inisialisasi project React + Vite + Tailwind CSS di folder `widget/`.
