@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulasi Embed JK Assistant — Jadi Kreatif Indonesia</title>
+    <link rel="stylesheet" href="./dist/jk-chatbot.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        line-height: 1.6;
+      }
+      .demo-navbar {
+        background-color: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 16px 24px;
+      }
+      .demo-navbar-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .demo-brand {
+        font-weight: 700;
+        font-size: 16px;
+        color: #0f172a;
+      }
+      .demo-badge {
+        font-size: 12px;
+        font-weight: 600;
+        color: #1d4ed8;
+        background-color: #eff6ff;
+        border: 1px solid #bfdbfe;
+        padding: 4px 10px;
+        border-radius: 9999px;
+      }
+      .demo-main {
+        max-width: 960px;
+        margin: 48px auto;
+        padding: 0 24px 96px;
+      }
+      .demo-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+      .demo-title {
+        margin: 0 0 12px;
+        font-size: 28px;
+        line-height: 1.25;
+        color: #0f172a;
+      }
+      .demo-subtitle {
+        margin: 0 0 24px;
+        color: #475569;
+        font-size: 15px;
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .demo-feature {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .demo-feature h3 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        color: #0f172a;
+      }
+      .demo-feature p {
+        margin: 0;
+        font-size: 13px;
+        color: #475569;
+      }
+      .demo-code-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+      }
+      pre.demo-code {
+        margin: 0;
+        padding: 16px;
+        background-color: #0f172a;
+        color: #f8fafc;
+        border-radius: 12px;
+        font-size: 13px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="demo-navbar">
+      <div class="demo-navbar-inner">
+        <span class="demo-brand">Jadi Kreatif Indonesia</span>
+        <span class="demo-badge">Halaman Simulasi Embed</span>
+      </div>
+    </header>
+
+    <main class="demo-main">
+      <section class="demo-card">
+        <h1 class="demo-title">Ruang kreatif untuk berkembang bersama.</h1>
+        <p class="demo-subtitle">
+          Halaman ini mensimulasikan integrasi bundle eksternal
+          <strong>JK Assistant</strong> pada website host tanpa menambahkan
+          elemen container manual di HTML. Klik tombol biru
+          <strong>"Tanya JK"</strong> di pojok kanan bawah untuk mencoba
+          pertanyaan cepat maupun RAG Chat.
+        </p>
+
+        <div class="demo-grid">
+          <div class="demo-feature">
+            <h3>Ngobrolin Ilmu Kreatif</h3>
+            <p>Diskusi daring rutin di grup anggota membahas bekal hidup sehari-hari.</p>
+          </div>
+          <div class="demo-feature">
+            <h3>Kreatif Insider Program</h3>
+            <p>Jalur khusus volunteer mengerjakan proyek nyata selama 4 bulan bersama mentor.</p>
+          </div>
+          <div class="demo-feature">
+            <h3>Naik Level Series</h3>
+            <p>Rangkaian seminar, webinar, dan workshop 100% gratis untuk semua kalangan.</p>
+          </div>
+        </div>
+
+        <div class="demo-code-label">Snippet Integrasi pada Website Host:</div>
+        <pre class="demo-code"><code>&lt;link rel="stylesheet" href="https://cdn-domain-anda/jk-chatbot.css" /&gt;
+&lt;script src="https://cdn-domain-anda/jk-chatbot.js" defer&gt;&lt;/script&gt;</code></pre>
+      </section>
+    </main>
+
+    <!-- Bundle widget otomatis membuat <div id="jk-chatbot-root"></div> saat dimuat -->
+    <script src="./dist/jk-chatbot.js" defer></script>
+  </body>
+</html>

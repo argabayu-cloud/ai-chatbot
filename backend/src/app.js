@@ -6,13 +6,27 @@ import chatRoutes from './routes/chatRoutes.js';
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
 
-const allowedOrigins = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map((origin) => origin.trim())
-  : '*';
+const configuredOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  : [];
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin(requestOrigin, callback) {
+      if (
+        !requestOrigin ||
+        requestOrigin === 'null' ||
+        configuredOrigins.length === 0 ||
+        configuredOrigins.includes('*') ||
+        configuredOrigins.includes(requestOrigin) ||
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(requestOrigin)
+      ) {
+        return callback(null, true);
+      }
+      return callback(new Error('Origin tidak diizinkan oleh kebijakan CORS.'));
+    },
     methods: ['GET', 'POST', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'x-sync-key'],
   })

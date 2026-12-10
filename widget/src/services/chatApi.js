@@ -1,8 +1,12 @@
-const CHAT_API_URL =
-  import.meta.env.VITE_CHAT_API_URL || 'http://localhost:3001/api/chat';
+function resolveChatApiUrl() {
+  if (typeof window !== 'undefined' && window.JK_CHATBOT_API_URL) {
+    return window.JK_CHATBOT_API_URL;
+  }
+  return import.meta.env.VITE_CHAT_API_URL || 'http://localhost:3001/api/chat';
+}
 
 export async function sendChatMessage(message) {
-  const response = await fetch(CHAT_API_URL, {
+  const response = await fetch(resolveChatApiUrl(), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

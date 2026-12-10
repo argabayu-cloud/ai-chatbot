@@ -7,4 +7,19 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  define: {
+    'process.env.NODE_ENV': JSON.stringify('production'),
+  },
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    cssCodeSplit: false,
+    lib: {
+      entry: 'src/main.jsx',
+      name: 'JKChatbot',
+      formats: ['iife'],
+      fileName: () => 'jk-chatbot.js',
+      cssFileName: 'jk-chatbot',
+    },
+  },
 });

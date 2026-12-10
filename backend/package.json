@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "node --watch src/app.js",
-    "sync": "node scripts/sync.js"
+    "sync": "node scripts/sync.js",
+    "evaluate": "node scripts/evaluate.js"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

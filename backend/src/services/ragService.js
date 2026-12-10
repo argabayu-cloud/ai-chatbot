@@ -17,7 +17,7 @@ const PARTNERSHIP_KEYWORDS =
   /\b(sponsor|sponsorship|kemitraan|mitra|kerja\s*sama|kerjasama|kolaborasi|partnership|media\s*partner|proposal|rate\s*card|mou|paket\s*biaya|negosiasi)\b/i;
 
 const UNANSWERED_REPLY_PATTERN =
-  /(belum memiliki info|belum tersedia|tidak tersedia di|di luar konteks|tombol whatsapp|whatsapp admin)/i;
+  /(belum memiliki info|belum punya info|tidak punya info|belum tersedia|tidak tersedia di|di luar konteks|tombol whatsapp|whatsapp admin|lewat whatsapp|via whatsapp|hubungi admin)/i;
 
 const EMPTY_CONTEXT_FALLBACK_REPLY =
   'Maaf, aku belum punya info detail soal itu di data website Jadi Kreatif Indonesia. Kamu bisa tanya langsung ke Admin lewat tombol WhatsApp di bawah atau kirim email ke jadikreatifindonesia@gmail.com ya.';
@@ -56,14 +56,36 @@ function formatSources(matchedDocs) {
   }));
 }
 
+async function withTransientRetry(operation) {
+  try {
+    return await operation();
+  } catch (error) {
+    const msg = String(error?.message || '');
+    const isTransient =
+      error?.status === 503 ||
+      msg.includes('503') ||
+      msg.includes('UNAVAILABLE') ||
+      msg.includes('fetch failed');
+
+    if (!isTransient) {
+      throw error;
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    return operation();
+  }
+}
+
 async function embedUserQuery(gemini, embeddingModel, queryText) {
-  const response = await gemini.models.embedContent({
-    model: embeddingModel,
-    contents: queryText,
-    config: {
-      outputDimensionality: 768,
-    },
-  });
+  const response = await withTransientRetry(() =>
+    gemini.models.embedContent({
+      model: embeddingModel,
+      contents: queryText,
+      config: {
+        outputDimensionality: 768,
+      },
+    })
+  );
 
   const vector = response.embeddings?.[0]?.values;
   if (!Array.isArray(vector) || vector.length !== 768) {
@@ -133,14 +155,16 @@ export async function generateChatReply(message) {
 
     const prompt = `Konteks Website:\n${contextBlock}\n\nPertanyaan Pengunjung:\n${cleanQuestion}`;
 
-    const generationResponse = await gemini.models.generateContent({
-      model: chatModel,
-      contents: prompt,
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
-        temperature: GENERATION_TEMPERATURE,
-      },
-    });
+    const generationResponse = await withTransientRetry(() =>
+      gemini.models.generateContent({
+        model: chatModel,
+        contents: prompt,
+        config: {
+          systemInstruction: SYSTEM_INSTRUCTION,
+          temperature: GENERATION_TEMPERATURE,
+        },
+      })
+    );
 
     const generatedText = generationResponse.text?.trim();
     if (!generatedText) {

@@ -11,6 +11,11 @@ function mountWidget() {
     document.body.appendChild(rootElement);
   }
 
+  if (rootElement.dataset.jkMounted === 'true') {
+    return;
+  }
+  rootElement.dataset.jkMounted = 'true';
+
   createRoot(rootElement).render(
     <StrictMode>
       <App />
@@ -18,4 +23,8 @@ function mountWidget() {
   );
 }
 
-mountWidget();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountWidget, { once: true });
+} else {
+  mountWidget();
+}

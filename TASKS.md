@@ -36,5 +36,5 @@
 - [x] Pastikan tidak ada elemen dekoratif mati, tidak ada gradasi ungu, dan tampilan responsif di layar mobile maupun desktop.
 
 ## Fase 5: Integrasi & Persiapan Pengujian Skripsi
-- [ ] Konfigurasi build `widget/` agar menghasilkan file bundle siap embed ke `jadikreatif.site`.
-- [ ] Lakukan pengujian end-to-end dengan 30 pertanyaan uji (20 relevan + 10 di luar topik) dan ekspor hasil tabel `chat_logs` dari Supabase untuk bahan analisis Bab 4.
+- [x] Konfigurasi build `widget/` agar menghasilkan file bundle siap embed ke `jadikreatif.site`.
+- [x] Lakukan pengujian end-to-end dengan 30 pertanyaan uji (20 relevan + 10 di luar topik) dan ekspor hasil tabel `chat_logs` dari Supabase untuk bahan analisis Bab 4.
