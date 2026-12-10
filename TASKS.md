@@ -25,15 +25,15 @@
 - [x] Uji endpoint `/api/chat` dengan 3 skenario: pertanyaan sesuai web, pertanyaan di luar topik (cek *fallback* WA), dan pertanyaan kemitraan.
 
 ## Fase 4: Floating Widget UI (Anti-Slop)
-- [ ] Inisialisasi project React + Vite + Tailwind CSS di folder `widget/`.
-- [ ] Buat komponen `ChatWidget.jsx` dengan tombol mengambang biru `#1D4ED8` di pojok kanan bawah menggantikan posisi tombol WhatsApp.
-- [ ] Buat komponen `QuickReplies.jsx` berisi 4 tombol cepat dengan jawaban instan lokal (tanpa memanggil API):
+- [x] Inisialisasi project React + Vite + Tailwind CSS di folder `widget/`.
+- [x] Buat komponen `ChatWidget.jsx` dengan tombol mengambang biru `#1D4ED8` di pojok kanan bawah menggantikan posisi tombol WhatsApp.
+- [x] Buat komponen `QuickReplies.jsx` berisi 4 tombol cepat dengan jawaban instan lokal (tanpa memanggil API):
   1. *"Cara gabung jadi anggota?"*
   2. *"Apa saja program Jadi Kreatif?"*
   3. *"Info kolaborasi & kemitraan"*
   4. *"Minta Media Kit resmi"*
-- [ ] Buat komponen `MessageBubble.jsx` untuk menampilkan balasan AI dan tombol *"Lanjut via WhatsApp"* saat `suggestWhatsapp === true`.
-- [ ] Pastikan tidak ada elemen dekoratif mati, tidak ada gradasi ungu, dan tampilan responsif di layar mobile maupun desktop.
+- [x] Buat komponen `MessageBubble.jsx` untuk menampilkan balasan AI dan tombol *"Lanjut via WhatsApp"* saat `suggestWhatsapp === true`.
+- [x] Pastikan tidak ada elemen dekoratif mati, tidak ada gradasi ungu, dan tampilan responsif di layar mobile maupun desktop.
 
 ## Fase 5: Integrasi & Persiapan Pengujian Skripsi
 - [ ] Konfigurasi build `widget/` agar menghasilkan file bundle siap embed ke `jadikreatif.site`.

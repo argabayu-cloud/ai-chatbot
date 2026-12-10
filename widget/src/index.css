@@ -1,0 +1,64 @@
+@layer theme, base, utilities;
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities);
+
+@layer base {
+  :where(#jk-chatbot-root),
+  :where(#jk-chatbot-root) *,
+  :where(#jk-chatbot-root) *::before,
+  :where(#jk-chatbot-root) *::after {
+    box-sizing: border-box;
+    border: 0 solid #e2e8f0;
+  }
+
+  :where(#jk-chatbot-root) {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #0f172a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(#jk-chatbot-root) h1,
+  :where(#jk-chatbot-root) h2,
+  :where(#jk-chatbot-root) h3,
+  :where(#jk-chatbot-root) p {
+    margin: 0;
+  }
+
+  :where(#jk-chatbot-root) button,
+  :where(#jk-chatbot-root) input {
+    font-family: inherit;
+    font-size: 100%;
+    margin: 0;
+  }
+}
+
+#jk-chatbot-root .jk-chat-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+#jk-chatbot-root .jk-chat-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+#jk-chatbot-root .jk-chat-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+#jk-chatbot-root .jk-chat-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#jk-chatbot-root .jk-chat-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+}
+
+#jk-chatbot-root .jk-chat-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
