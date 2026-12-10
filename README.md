@@ -2,8 +2,6 @@
 
 Widget asisten percakapan berbasis **Retrieval-Augmented Generation (RAG)** yang mampu mengekstrak konten halaman web secara otomatis, menyimpannya ke dalam *vector database*, dan menjawab pertanyaan pengguna secara akurat berdasarkan konteks situs web.
 
-![Preview Chatbot Widget](./docs/chatbot-preview.png)
-
 ---
 
 ## 🧠 Cara Kerja Arsitektur (RAG Pipeline)
